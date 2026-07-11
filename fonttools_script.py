@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from fontTools import merge, ttLib, ttx
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.tables.S_V_G_ import SVGDocument
 from ttfautohint import options, ttfautohint
 
@@ -33,6 +34,10 @@ WIDTH_35_STR = settings.get("DEFAULT", "WIDTH_35_STR")
 EMOJI_STR = settings.get("DEFAULT", "EMOJI_STR")
 EMOJI_SOURCE_WIDTH = 1275
 EMOJI_SOURCE_BOTTOM = -212
+# SVG glyphs have different intrinsic artwork bounds from PNG strikes; retain
+# their original cell-sized scale so they match the Japanese full-width glyphs.
+EMOJI_VECTOR_SCALE = 1.0
+EMOJI_VECTOR_VERTICAL_OFFSET_AT_16PX = 0
 EMOJI_OVERRIDE_PATH = "doc/emoji-override.txt"
 EMOJI_REPORT_DIR = "doc"
 EMOJI_REPORT_PREFIX = "excluded-emoji-"
@@ -161,27 +166,38 @@ def merge_emoji_font(target_font_path: str, flag_35: bool, variant: str = "", st
         emoji_font, emoji_override_codepoints
     )
 
+    # Add only a non-empty outline bounds fallback for Direct3D color glyphs.
+
+    emoji_merge_font = make_emoji_merge_font(emoji_font, emoji_transform)
     emoji_font_path = target_font_path.replace("_merged.ttf", "_emoji.ttf")
     target_merge_font_path = target_font_path.replace(
         "_merged.ttf", "_base_for_emoji.ttf"
     )
     shutil.copyfile(target_font_path, target_merge_font_path)
+    # Keep vertical metrics out of the temporary merger input.
+
+    target_merge_font = ttLib.TTFont(target_merge_font_path, recalcBBoxes=False)
+    for table_name in ("vhea", "vmtx"):
+        if table_name in target_merge_font:
+            del target_merge_font[table_name]
+    target_merge_font.save(target_merge_font_path)
+    target_merge_font.close()
     # NotoColorEmoji の post は format 3.0 でグリフ名を保持しないため、保存すると
     # rename_emoji_glyph_conflicts による改名 (emoji_*) が失われ、再読込時に cmap から
     # AGL 名が再生成される。これにより merge で本文側グリフと名前衝突して別名・重複が
     # 生じ、合成シーケンスの GSUB と cmap が別グリフを指してしまう。改名を保持するため
     # post を format 2.0 にしてからグリフ名付きで保存する。
-    emoji_post = emoji_font["post"]
+    emoji_post = emoji_merge_font["post"]
     emoji_post.formatType = 2.0
     emoji_post.extraNames = []
     emoji_post.mapping = {}
-    emoji_font.save(emoji_font_path)
+    emoji_merge_font.save(emoji_font_path)
 
     merger = merge.Merger()
     merged_font = merger.merge([target_merge_font_path, emoji_font_path])
     merged_font.recalcBBoxes = False
     ensure_source_glyphs(merged_font, target_font)
-    ensure_emoji_glyphs(merged_font, emoji_font, target_glyph_names)
+    ensure_emoji_glyphs(merged_font, emoji_merge_font, target_glyph_names)
     # GSUB/GPOS や合成グリフから参照されるグリフは、削除するとレイアウトテーブルが
     # 壊れるため必ず残す必要がある。merged_font は prune 前で絵文字側の全グリフを
     # 含むため、これらの参照グリフ (mandatory) は予算と独立した固定集合になる。
@@ -230,6 +246,7 @@ def merge_emoji_font(target_font_path: str, flag_35: bool, variant: str = "", st
         del merged_font["vmtx"]
 
     target_font.close()
+    emoji_merge_font.close()
     emoji_font.close()
     output_font_path = target_font_path.replace("_merged.ttf", "_emoji_merged.ttf")
     merged_font.save(output_font_path)
@@ -345,12 +362,7 @@ def collect_emoji_codepoint_entries(font: ttLib.TTFont):
 
 
 def collect_colored_glyph_names(font: ttLib.TTFont):
-    """COLR のベースグリフ (色定義を持つ出力グリフ) 名の集合を返す。
-
-    絵文字の収録判定に使う。NotoColorEmoji は COLR と SVG が同じ絵文字集合を
-    網羅するため COLR で判定できる。SVG は docList の glyphID 範囲がマージ後の
-    グリフ並べ替えで分散し、範囲内の無関係なグリフまで含んでしまうため使わない。
-    """
+    """COLR/SVG の色付き出力グリフ名の集合を返す。"""
     glyph_names = set()
     if "COLR" in font:
         colr_table = font["COLR"]
@@ -361,7 +373,38 @@ def collect_colored_glyph_names(font: ttLib.TTFont):
             if base_glyph_list is not None:
                 for record in base_glyph_list.BaseGlyphPaintRecord:
                     glyph_names.add(record.BaseGlyph)
+
+    if "SVG " in font:
+        glyph_order = font.getGlyphOrder()
+        for doc in font["SVG "].docList:
+            for match in re.finditer(r'<g id="glyph(\d+)"', doc.data):
+                glyph_id = int(match.group(1))
+                if glyph_id < len(glyph_order):
+                    glyph_names.add(glyph_order[glyph_id])
     return glyph_names
+
+
+def collect_colr_base_glyph_names(colr_table):
+    if colr_table.version == 0:
+        return set(colr_table.ColorLayers.keys())
+    base_glyph_list = getattr(colr_table.table, "BaseGlyphList", None)
+    if base_glyph_list is None:
+        return set()
+    return {record.BaseGlyph for record in base_glyph_list.BaseGlyphPaintRecord}
+
+
+def collect_selected_svg_color_glyph_names(
+    emoji_font: ttLib.TTFont,
+    target_glyph_names: set,
+    emoji_base_glyph_names: set,
+):
+    """Return the exact color-output set used by the former COLR pipeline."""
+    if "COLR" not in emoji_font:
+        return set(emoji_base_glyph_names)
+    colr_table = copy.deepcopy(emoji_font["COLR"])
+    remove_existing_base_glyphs_from_colr(colr_table, target_glyph_names)
+    keep_base_glyphs_in_colr(colr_table, emoji_base_glyph_names)
+    return collect_colr_base_glyph_names(colr_table)
 
 
 def load_emoji_override_codepoints():
@@ -429,7 +472,7 @@ def safe_remove(path: str):
 def ensure_emoji_glyphs(
     merged_font: ttLib.TTFont, emoji_font: ttLib.TTFont, existing_glyph_names: set
 ):
-    """COLR/SVGが参照する未エンコードの絵文字補助グリフも追加する。"""
+    """色テーブルが参照する未エンコードの絵文字補助グリフも追加する。"""
     merged_glyph_order = merged_font.getGlyphOrder()
     merged_glyph_names = set(merged_glyph_order)
     glyf = merged_font["glyf"]
@@ -452,6 +495,41 @@ def ensure_emoji_glyphs(
     merged_font["maxp"].numGlyphs = len(merged_glyph_order)
 
 
+def make_emoji_merge_font(emoji_font: ttLib.TTFont, emoji_transform: dict):
+    """Add non-empty outline bounds required by the Direct3D color path."""
+    merge_font = copy.deepcopy(emoji_font)
+    if "glyf" not in merge_font:
+        raise ValueError("OpenType-SVG emoji source requires a glyf table")
+    for glyph_name in merge_font.getGlyphOrder():
+        if glyph_name == ".notdef":
+            continue
+        glyph = merge_font["glyf"][glyph_name]
+        if not glyph.isComposite() and glyph.numberOfContours <= 0:
+            merge_font["glyf"].glyphs[glyph_name] = create_emoji_bounds_glyph(
+                emoji_transform
+            )
+    return merge_font
+
+def create_emoji_bounds_glyph(emoji_transform: dict):
+    """Create an outline that covers a full-width emoji cell.
+
+    Direct3D's color-glyph path consults outline bounds before SVG drawing.
+    Noto Color Emoji's SVG base glyphs may have empty outlines, so this
+    rectangle makes the color glyph eligible for rendering.
+    """
+    bottom = emoji_transform["target_bottom"]
+    width = emoji_transform["target_width"]
+    pen = TTGlyphPen(None)
+    pen.moveTo((0, bottom))
+    pen.lineTo((width, bottom))
+    pen.lineTo((width, bottom + width))
+    pen.lineTo((0, bottom + width))
+    pen.closePath()
+    glyph = pen.glyph()
+    glyph.recalcBounds(None)
+    return glyph
+
+
 def rename_emoji_glyph_conflicts(emoji_font: ttLib.TTFont, target_glyph_names: set):
     """COLR layer glyphsが合成先glyph名を参照しないよう衝突名を退避する。"""
     rename_map = build_emoji_glyph_rename_map(emoji_font, target_glyph_names)
@@ -464,6 +542,7 @@ def rename_emoji_glyph_conflicts(emoji_font: ttLib.TTFont, target_glyph_names: s
     rename_cmap_table(emoji_font, rename_map)
     if "COLR" in emoji_font:
         rename_colr_glyphs(emoji_font["COLR"], rename_map)
+
     if "GSUB" in emoji_font:
         rename_ot_glyphs(emoji_font["GSUB"].table, rename_map)
 
@@ -861,15 +940,20 @@ def get_emoji_transform(target_font: ttLib.TTFont, flag_35: bool):
     target_width = FULL_WIDTH_35 if flag_35 else target_font["hmtx"].metrics[
         target_cmap[0x3000]
     ][0]
-    scale = target_width / EMOJI_SOURCE_WIDTH
+    scale = target_width / EMOJI_SOURCE_WIDTH * EMOJI_VECTOR_SCALE
     target_bottom = get_fullwidth_bottom(target_font)
-    translate_y = target_bottom - EMOJI_SOURCE_BOTTOM * scale
+    translate_x = (target_width - EMOJI_SOURCE_WIDTH * scale) / 2
+    vertical_offset = (
+        target_font["head"].unitsPerEm * EMOJI_VECTOR_VERTICAL_OFFSET_AT_16PX / 16
+    )
+    translate_y = target_bottom - EMOJI_SOURCE_BOTTOM * scale + vertical_offset
     return {
         "scale_x": scale,
         "scale_y": scale,
-        "translate_x": 0,
+        "translate_x": translate_x,
         "translate_y": translate_y,
         "target_width": target_width,
+        "target_bottom": target_bottom,
     }
 
 
@@ -937,7 +1021,10 @@ def normalize_emoji_font(
     return emoji_font
 
 
+
 def transform_glyf_table(font: ttLib.TTFont, transform: dict):
+    if "glyf" not in font:
+        return
     glyf = font["glyf"]
     for glyph_name in font.getGlyphOrder():
         glyph = glyf[glyph_name]
@@ -962,32 +1049,31 @@ def transplant_emoji_color_tables(
     emoji_transform: dict,
     emoji_base_glyph_names: set = None,
 ):
-    """mergeで落ちる絵文字カラーテーブルを移植する。"""
+    """移植後のフォントを OpenType-SVG のみのカラー表にする。"""
+    if "SVG " not in emoji_font:
+        raise ValueError("OpenType-SVG emoji source is required")
     emoji_glyph_order = emoji_font.getGlyphOrder()
-    merged_glyph_order = merged_font.getGlyphOrder()
     merged_glyph_ids = {
-        glyph_name: glyph_id for glyph_id, glyph_name in enumerate(merged_glyph_order)
+        glyph_name: glyph_id
+        for glyph_id, glyph_name in enumerate(merged_font.getGlyphOrder())
     }
-
-    if "CPAL" in emoji_font:
-        merged_font["CPAL"] = copy.deepcopy(emoji_font["CPAL"])
-    if "COLR" in emoji_font:
-        merged_font["COLR"] = copy.deepcopy(emoji_font["COLR"])
-        remove_existing_base_glyphs_from_colr(merged_font["COLR"], target_glyph_names)
-        if emoji_base_glyph_names is not None:
-            keep_base_glyphs_in_colr(merged_font["COLR"], emoji_base_glyph_names)
-        compact_colr_layer_list(merged_font["COLR"])
-        transform_colr_table(merged_font["COLR"], emoji_transform)
-    if "SVG " in emoji_font:
-        merged_font["SVG "] = copy.deepcopy(emoji_font["SVG "])
-        remap_svg_glyph_ids(
-            merged_font["SVG "],
-            emoji_glyph_order,
-            merged_glyph_ids,
-            target_glyph_names,
-            emoji_transform,
-        )
-
+    # The source also contains COLR v1. Deliberately retain SVG alone so every
+    # renderer takes the same DirectWrite SVG color-glyph path.
+    for table_name in ("CPAL", "COLR", "CBDT", "CBLC"):
+        if table_name in merged_font:
+            del merged_font[table_name]
+    selected_svg_color_glyph_names = collect_selected_svg_color_glyph_names(
+        emoji_font, target_glyph_names, emoji_base_glyph_names
+    )
+    merged_font["SVG "] = copy.deepcopy(emoji_font["SVG "])
+    remap_svg_glyph_ids(
+        merged_font["SVG "],
+        emoji_glyph_order,
+        merged_glyph_ids,
+        target_glyph_names,
+        emoji_transform,
+        selected_svg_color_glyph_names,
+    )
 
 def transform_colr_table(colr_table, transform: dict):
     if colr_table.version != 1:
@@ -1205,8 +1291,9 @@ def remap_svg_glyph_ids(
     merged_glyph_ids: dict,
     existing_glyph_names: set,
     emoji_transform: dict,
+    color_base_glyph_names: set = None,
 ):
-    """SVGテーブル内の glyph ID 参照を合成後のIDに合わせる。"""
+    """SVG 出力グループを収録対象に絞り、glyph ID を再マッピングする。"""
     remapped_docs = []
     for doc in svg_table.docList:
         new_glyph_ids = []
@@ -1217,6 +1304,12 @@ def remap_svg_glyph_ids(
                 continue
             glyph_name = emoji_glyph_order[old_glyph_id]
             if glyph_name in existing_glyph_names:
+                removed_glyph_ids.append(str(old_glyph_id))
+                continue
+            if (
+                color_base_glyph_names is not None
+                and glyph_name not in color_base_glyph_names
+            ):
                 removed_glyph_ids.append(str(old_glyph_id))
                 continue
             new_glyph_id = merged_glyph_ids.get(glyph_name)
