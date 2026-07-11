@@ -21,6 +21,10 @@ BIZ UDゴシックの優れた機能美はそのままに、調和的で判読�
 
 [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) を追加合成し、文字幅を全角に合わせたバリエーションもオリジナルに追加して用意しています。
 
+絵文字対応版は Windows Terminal の Direct3D 11 レンダラーでも表示できるよう、OpenType-SVG 形式の Noto Color Emoji を使用しています。
+
+Windows Terminal で色付き絵文字を有効にするには、プロファイルの `font` 設定に `"colorGlyphs": true` を指定します。
+
 ## 特徴
 
 以下の特徴を備えています。
