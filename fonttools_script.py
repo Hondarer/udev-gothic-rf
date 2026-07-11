@@ -65,13 +65,24 @@ def edit_fonts(specific_variant: str):
         print(f"Error: {file_pattern} not found")
         return
     paths = [Path(f) for f in filenames]
+    emoji_report_entries = {}
     for path in paths:
         print(f"edit {str(path)}")
         style = path.stem.split("-")[1]
         variant = path.stem.split("-")[0].replace(f"{FONTFORGE_PREFIX}{FONT_NAME}", "")
         add_hinting(str(path), str(path).replace(".ttf", "-hinted.ttf"))
-        merged_font_name = merge_fonts(style, variant)
+        merged_font_name, report_entry = merge_fonts(style, variant)
         fix_font_tables(style, variant, merged_font_name)
+        if report_entry is not None:
+            emoji_report_entries.setdefault(variant, []).append(report_entry)
+
+    for variant, report_entries in emoji_report_entries.items():
+        source_codepoints, excluded_codepoints = aggregate_excluded_emoji_reports(
+            report_entries
+        )
+        write_excluded_emoji_report(
+            variant, source_codepoints, excluded_codepoints
+        )
 
     # 一時ファイルを削除
     # スタイル部分以降はワイルドカードで指定
@@ -133,16 +144,15 @@ def merge_fonts(style, variant):
     merged_font.save(merged_font_path)
 
     if EMOJI_STR in variant:
-        return Path(
-            merge_emoji_font(
-                merged_font_path,
-                flag_35=WIDTH_35_STR in variant,
-                variant=variant,
-                style=style,
-            )
-        ).name
+        output_font_path, report_entry = merge_emoji_font(
+            merged_font_path,
+            flag_35=WIDTH_35_STR in variant,
+            variant=variant,
+            style=style,
+        )
+        return Path(output_font_path).name, report_entry
 
-    return Path(merged_font_path).name
+    return Path(merged_font_path).name, None
 
 
 def merge_emoji_font(target_font_path: str, flag_35: bool, variant: str = "", style: str = ""):
@@ -236,8 +246,7 @@ def merge_emoji_font(target_font_path: str, flag_35: bool, variant: str = "", st
         emoji_transform,
         emoji_base_glyph_names,
     )
-    # グリフ数上限のため収録できなかった絵文字を doc に記録する
-    write_excluded_emoji_report(merged_font, emoji_font, variant)
+    report_entry = collect_excluded_emoji_report(merged_font, emoji_font)
     merged_font["post"].formatType = 3.0
 
     if "vhea" in merged_font:
@@ -253,20 +262,41 @@ def merge_emoji_font(target_font_path: str, flag_35: bool, variant: str = "", st
     merged_font.close()
     safe_remove(emoji_font_path)
     safe_remove(target_merge_font_path)
-    return output_font_path
+    return output_font_path, report_entry
+
+
+def collect_excluded_emoji_report(
+    merged_font: ttLib.TTFont, emoji_font: ttLib.TTFont
+):
+    """1 スタイルの絵文字候補・未収録コードポイント集合を返す。"""
+    source_entries = collect_emoji_codepoint_entries(emoji_font)
+    source_colored = collect_colored_glyph_names(emoji_font)
+    merged_colored = collect_colored_glyph_names(merged_font)
+    source_codepoints = set()
+    excluded_codepoints = set()
+    for codepoints, output_glyph in source_entries.items():
+        if output_glyph not in source_colored:
+            continue
+        source_codepoints.add(codepoints)
+        if output_glyph not in merged_colored:
+            excluded_codepoints.add(codepoints)
+    return source_codepoints, excluded_codepoints
+
+
+def aggregate_excluded_emoji_reports(report_entries):
+    """全スタイルの候補・未収録集合を順序非依存で統合する。"""
+    source_codepoints = set()
+    excluded_codepoints = set()
+    for style_source_codepoints, style_excluded_codepoints in report_entries:
+        source_codepoints |= style_source_codepoints
+        excluded_codepoints |= style_excluded_codepoints
+    return source_codepoints, excluded_codepoints
 
 
 def write_excluded_emoji_report(
-    merged_font: ttLib.TTFont, emoji_font: ttLib.TTFont, variant: str
+    variant: str, source_codepoints: set, excluded_codepoints: set
 ):
-    """グリフ数上限のため収録できなかった絵文字を doc にテキスト出力する。
-
-    列挙元には正規化済みの emoji_font を使う。emoji_font の cmap は合成先と重複する
-    コードポイント (# * 0-9 や異体字セレクタ付き記号など、文字を優先して色を使わない
-    もの) が除かれているため、それらを基底とするシーケンス (キーキャップ等) は自動で
-    対象外となり、グリフ数上限で出力グリフの色を失ったシーケンスだけを抽出できる。
-    ビルドのたびに最終フォントを直接解析するため、絵文字フォントの更新にも追従する。
-    """
+    """全スタイル集約済みの未収録絵文字を doc にテキスト出力する。"""
     if len(variant) == 0:
         return
 
@@ -274,34 +304,18 @@ def write_excluded_emoji_report(
         EMOJI_REPORT_DIR, f"{EMOJI_REPORT_PREFIX}{variant}.txt"
     )
 
-    # emoji_font は rename 済みのためグリフ名は merged_font と一致する
-    source_entries = collect_emoji_codepoint_entries(emoji_font)
-    source_colored = collect_colored_glyph_names(emoji_font)
-    merged_colored = collect_colored_glyph_names(merged_font)
-
-    total_emoji = 0
-    excluded_codepoints = []
-    for codepoints, output_glyph in source_entries.items():
-        # 色を持たない補助グリフ・シーケンスは対象外
-        if output_glyph not in source_colored:
-            continue
-        total_emoji += 1
-        if output_glyph in merged_colored:
-            continue
-        excluded_codepoints.append(codepoints)
-
     if len(excluded_codepoints) == 0:
         # 収録外が無くなった場合は古いレポートを残さない
         safe_remove(report_path)
         return
 
-    excluded_codepoints.sort()
+    excluded_codepoints = sorted(excluded_codepoints)
     os.makedirs(EMOJI_REPORT_DIR, exist_ok=True)
     lines = [
         f"UDEVGothic {variant} 収録外絵文字",
         "",
         f"絵文字フォント: {EMOJI_FONT}",
-        f"収録外: {len(excluded_codepoints)} / {total_emoji} 絵文字",
+        f"収録外: {len(excluded_codepoints)} / {len(source_codepoints)} 絵文字",
         "TrueType のグリフ数上限 (65535) を超えるため収録できなかった絵文字。",
         "Nerd Fonts のグリフ追加でグリフ数に余裕が無いバリアントで発生する。",
         "いずれも肌色・ZWJ・国旗等の合成シーケンス。単体絵文字はすべて収録している。",
@@ -1049,7 +1063,7 @@ def transplant_emoji_color_tables(
     emoji_transform: dict,
     emoji_base_glyph_names: set = None,
 ):
-    """移植後のフォントを OpenType-SVG のみのカラー表にする。"""
+    """移植後のフォントに SVG と COLR/CPAL のカラー表を設定する。"""
     if "SVG " not in emoji_font:
         raise ValueError("OpenType-SVG emoji source is required")
     emoji_glyph_order = emoji_font.getGlyphOrder()
@@ -1057,11 +1071,26 @@ def transplant_emoji_color_tables(
         glyph_name: glyph_id
         for glyph_id, glyph_name in enumerate(merged_font.getGlyphOrder())
     }
-    # The source also contains COLR v1. Deliberately retain SVG alone so every
-    # renderer takes the same DirectWrite SVG color-glyph path.
+    # SVG is required by the DirectWrite path used by Windows Terminal's
+    # AtlasEngine. Retain COLR/CPAL as well so renderers such as VS Code can
+    # select their supported color-glyph format instead of falling back to the
+    # non-color bounds outline.
     for table_name in ("CPAL", "COLR", "CBDT", "CBLC"):
         if table_name in merged_font:
             del merged_font[table_name]
+    if "CPAL" in emoji_font:
+        merged_font["CPAL"] = copy.deepcopy(emoji_font["CPAL"])
+    if "COLR" in emoji_font:
+        merged_font["COLR"] = copy.deepcopy(emoji_font["COLR"])
+        remove_existing_base_glyphs_from_colr(
+            merged_font["COLR"], target_glyph_names
+        )
+        if emoji_base_glyph_names is not None:
+            keep_base_glyphs_in_colr(
+                merged_font["COLR"], emoji_base_glyph_names
+            )
+        compact_colr_layer_list(merged_font["COLR"])
+        transform_colr_table(merged_font["COLR"], emoji_transform)
     selected_svg_color_glyph_names = collect_selected_svg_color_glyph_names(
         emoji_font, target_glyph_names, emoji_base_glyph_names
     )
