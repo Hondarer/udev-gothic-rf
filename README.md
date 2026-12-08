@@ -21,7 +21,7 @@ BIZ UDゴシックの優れた機能美はそのままに、調和的で判読�
 
 [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) を追加合成し、文字幅を全角に合わせたバリエーションもオリジナルに追加して用意しています。
 
-絵文字対応版は Windows Terminal の Direct3D 11 レンダラーでも表示できるよう、OpenType-SVG 形式の Noto Color Emoji を使用しています。
+絵文字対応版は Windows Terminal の Direct3D 11 レンダラーでも表示できるよう、OpenType-SVG 形式の Noto Color Emoji を使用しています。また、一部の記号系絵文字については Windows 標準絵文字（Segoe UI Emoji）のカラーテーマに近づけるリカラーパッチを適用しています（詳細は [絵文字カラーテーマパッチ](doc/emoji-color-patch.md) を参照）。
 
 Windows Terminal で色付き絵文字を有効にするには、プロファイルの `font` 設定に `"colorGlyphs": true` を指定します。
 
@@ -47,7 +47,7 @@ Windows Terminal で色付き絵文字を有効にするには、プロファイ
 | Nerd Fonts 対応版 | [Nerd Fonts](https://www.nerdfonts.com/) を追加合成したバリエーション。拡張Powerline記号など、お洒落なターミナルで利用される記号を収録。 | `UDEVGothic*NF*-*.ttf`<br>※ファイル名に `NF` が含まれたもの |
 | 全角スペース不可視版 | 全角スペースが一般的なフォントと同様に表示されないバリエーション。コーディング用途以外での利用など、全角スペース表示が煩わしいときにオススメ。 | `UDEVGothic*HS*-*.ttf`<br>※ファイル名に `HS` が含まれたもの |
 | 4字形変更版 | `4` の水平線を右側に突き出した字形に変更したバリエーション。 | `UDEVGothic*RF*-*.ttf`<br>※ファイル名に `RF` が含まれたもの |
-| 絵文字対応版 | [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) を追加合成したバリエーション。絵文字の文字幅は全角文字に合わせる。既存フォントにも含まれる数字や一部記号などは通常文字の表示を優先し、[絵文字優先リスト](doc/emoji-override.txt) に含まれる記号は絵文字側を優先する。Nerd Fonts 対応版では、TrueType のグリフ最大制限 (65535) に収まるよう、一部の合成シーケンス文字を除外している。 | `UDEVGothic*EM*-*.ttf`<br>※ファイル名に `EM` が含まれたもの |
+| 絵文字対応版 | [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) を追加合成したバリエーション。絵文字の文字幅は全角文字に合わせる。既存フォントにも含まれる数字や一部記号などは通常文字の表示を優先し、[絵文字優先リスト](doc/emoji-override.txt) に含まれる記号は絵文字側を優先する。また、[カラーパッチ定義](doc/emoji-color-patch.json) により一部記号系絵文字の色調を Windows 標準（Segoe UI Emoji）側へ寄せている（詳細: [emoji-color-patch.md](doc/emoji-color-patch.md)）。Nerd Fonts 対応版では、TrueType のグリフ最大制限 (65535) に収まるよう、一部の合成シーケンス文字を除外している。 | `UDEVGothic*EM*-*.ttf`<br>※ファイル名に `EM` が含まれたもの |
 
 ## 表示サンプル
 
