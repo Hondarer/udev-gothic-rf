@@ -18,6 +18,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib.tables.S_V_G_ import SVGDocument
 from ttfautohint import options, ttfautohint
 
+from emoji_color_patch import DEFAULT_PATCH_CONFIG_PATH, apply_emoji_color_patch
+
 # iniファイルを読み込む
 settings = configparser.ConfigParser()
 settings.read("build.ini", encoding="utf-8")
@@ -39,6 +41,7 @@ EMOJI_SOURCE_BOTTOM = -212
 EMOJI_VECTOR_SCALE = 1.0
 EMOJI_VECTOR_VERTICAL_OFFSET_AT_16PX = 0
 EMOJI_OVERRIDE_PATH = "doc/emoji-override.txt"
+EMOJI_COLOR_PATCH_PATH = DEFAULT_PATCH_CONFIG_PATH
 EMOJI_REPORT_DIR = "doc"
 EMOJI_REPORT_PREFIX = "excluded-emoji-"
 
@@ -1103,6 +1106,7 @@ def transplant_emoji_color_tables(
         emoji_transform,
         selected_svg_color_glyph_names,
     )
+    apply_emoji_color_patch(merged_font, EMOJI_COLOR_PATCH_PATH)
 
 def transform_colr_table(colr_table, transform: dict):
     if colr_table.version != 1:
