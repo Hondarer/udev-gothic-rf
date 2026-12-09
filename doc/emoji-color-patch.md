@@ -15,13 +15,13 @@
 | ファイル | 役割 |
 | --- | --- |
 | `emoji_color_patch.py` | 独立したカラーパッチ処理モジュール（単体 CLI としても実行可能） |
-| `doc/emoji-color-patch.json` | 対象コードポイント、目標 HSV、変換元の期待色リストを定義する設定ファイル（18 ルール・113 文字） |
+| `doc/emoji-color-patch.json` | 対象コードポイント、目標 HSV、変換元の期待色リストを定義する設定ファイル（30 ルール・204 文字） |
 | `fonttools_script.py` | `transplant_emoji_color_tables()` 末尾から `apply_emoji_color_patch()` を呼び出すフック |
 | `tests/test_emoji_color_patch.py` | 色変換ロジック、COLR/SVG 両対応、非対象グリフ無影響、元フォント変化検知のユニットテスト |
 
 ---
 
-## 変換対象（18 ルール・113 文字）
+## 変換対象（30 ルール・204 文字）
 
 詳細は [doc/emoji-color-patch.json](emoji-color-patch.json) を参照してください。
 
@@ -32,7 +32,7 @@
 | 性別・案内記号 | `gender_female_to_pink` | `chromatic` | `322.4 / 0.62 / 0.94` | `♀` (1) |
 | 性別・案内記号 | `gender_male_to_blue` | `chromatic` | `210.4 / 0.63 / 0.94` | `♂` (1) |
 | 性別・案内記号 | `gender_transgender_and_womens_to_purple` | `chromatic` | `259.5 / 0.55 / 0.86` | `⚧` `🚺` (2) |
-| 案内記号ボタン | `sign_buttons_to_blue` | `chromatic` | `210.4 / 0.63 / 0.94` | `🚹` `🚻` `🚼` `🚾` (4) |
+| 案内記号ボタン | `sign_buttons_to_blue` | `chromatic` | `210.4 / 0.63 / 0.94` | `Ⓜ` `♿` `🏧` `🚮` `🚰` `🚹` `🚻` `🚼` `🚾` `🛂` `🛃` `🛄` `🛅` (13) |
 | ブルーグレー系ボタン記号 | `slate_blue_buttons_to_blue` | `chromatic` | `210.4 / 0.63 / 0.94` | `🔃` `🔄` `↔`〜`⬇`（矢印14種）`ℹ` `🅿` `🆒` `🆓` `🆕` `🆖` `🆗` `🆙` `🈁` `🈂` `🈳` `🔟` `🔠` `🔡` `🔢` `🔣` `🔤` (33) |
 | UI アクセント | `ui_accent_to_blue` | `chromatic` | `216.5 / 0.72 / 0.89` | `♾` `⚕` (2) |
 | UI アクセント | `ui_accent_to_indigo` | `chromatic` | `254.5 / 0.50 / 0.73` | `☑` `✔` `🔙` `🔚` `🔛` `🔜` `🔝` (7) |
@@ -44,7 +44,19 @@
 | 白いハート | `white_heart_to_lavender_white` | `tint` | `271.3 / 0.15 / 0.90` | `🤍` (1) |
 | 黒い円 | `black_circle_to_plum_black` | `tint` | `269.7 / 0.25 / 0.35` | `⚫` (1) |
 | グレーハート | `gray_heart_to_plum_gray` | `tint` | `269.2 / 0.15 / 0.67` | `🩶` (1) |
-| 白黒四角ボタン | `bw_square_buttons_to_plum_gray` | `tint` | `269.5 / 0.22 / 維持` | `🔲` `🔳` (2) |
+| 白黒ボタン | `bw_square_buttons_to_plum_gray` | `tint` | `269.5 / 0.22 / 維持` | `🔘` `🔲` `🔳` (3) |
+| 黒系四角図形 | `black_squares_to_plum_black` | `tint` | `266.2 / 0.20 / 0.31` | `▪` `◼` `◾` `⬛` (4) |
+| 赤系記号・ボタン・図形 | `red_symbols_to_rose_red` | `chromatic` | `344.0 / 0.72 / 0.93` | `‼` `⁉` `♥` `♦` `⛔` `❌` `❓` `❗` `❣` `❤` `⭕` `㊗` `㊙` `🅰` `🅱` `🅾` `🆎` `🆑` `🆘` `🈲` `🈴` `🈵` `🈹` `🉐` `💔` `💢` `💯` `🔴` `🔺` `🔻` `🟥` (31) |
+| オレンジ系ボタン・明るさ記号 | `orange_buttons_to_segoe_orange` | `chromatic` | `24.2 / 0.71 / 0.99` | `✴` `🆚` `🈚` `🈶` `🈷` `🈸` `🈺` `🉑` `🔅` `🔆` (10) |
+| 黄色系記号・図形 | `yellow_symbols_to_amber` | `chromatic` | `33.0 / 0.65 / 0.93` | `🔱` `🚸` `🟡` `🟨` (4) |
+| オレンジ図形 | `orange_shapes_to_vermilion` | `chromatic` | `11.0 / 0.68 / 0.95` | `🔶` `🔸` `🟠` `🟧` (4) |
+| 茶色図形・ハート | `brown_shapes_to_deep_brown` | `chromatic` | `354.0 / 0.41 / 0.54` | `🟤` `🟫` `🤎` (3) |
+| 青系図形 | `blue_shapes_to_segoe_blue` | `chromatic` | `215.5 / 0.67 / 0.85` | `🔵` `🔷` `🔹` `🟦` (4) |
+| 水色ハート | `light_blue_heart_to_segoe_light_blue` | `chromatic` | `203.4 / 0.63 / 0.90` | `🩵` (1) |
+| 青いハート | `blue_heart_to_segoe_blue` | `chromatic` | `220.6 / 0.73 / 0.95` | `💙` (1) |
+| 紫系記号・図形 | `purple_symbols_to_segoe_purple` | `chromatic` | `259.5 / 0.55 / 0.86` | `☦` `☪` `☮` `☯` `☸` `⚛` `✝` `✡` `🆔` `💟` `🔯` `🕉` `🕎` `🛐` `🟣` `🟪` `🪯` (17) |
+| 紫のハート | `purple_heart_to_segoe_purple` | `chromatic` | `270.6 / 0.74 / 0.92` | `💜` (1) |
+| ピンクハート | `pink_heart_to_segoe_pink` | `chromatic` | `330.1 / 0.66 / 0.95` | `🩷` (1) |
 
 ---
 

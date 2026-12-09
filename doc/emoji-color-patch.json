@@ -418,12 +418,63 @@
     },
     {
       "name": "sign_buttons_to_blue",
-      "description": "案内記号ボタン（🚹・🚻・🚼・🚾: Noto 濃青 -> Segoe UI Emoji 水色/青トーン）",
+      "description": "案内記号ボタン（Ⓜ・♿・🏧・🚮・🚰・🚹・🚻・🚼・🚾・🛂・🛃・🛄・🛅: Noto 濃青 -> Segoe UI Emoji 水色/青トーン）",
       "mode": "chromatic",
       "target_hue": 210.4,
       "target_saturation": 0.63,
       "target_value": 0.94,
       "entries": [
+        {
+          "codepoint": "U+24C2",
+          "char": "Ⓜ",
+          "name": "CIRCLED LATIN CAPITAL LETTER M",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
+          ]
+        },
+        {
+          "codepoint": "U+267F",
+          "char": "♿",
+          "name": "WHEELCHAIR SYMBOL",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
+          ]
+        },
+        {
+          "codepoint": "U+1F3E7",
+          "char": "🏧",
+          "name": "AUTOMATED TELLER MACHINE",
+          "expected_source_colors": [
+            "#092c56",
+            "#0a3880",
+            "#194fa5",
+            "#2262dd"
+          ]
+        },
+        {
+          "codepoint": "U+1F6AE",
+          "char": "🚮",
+          "name": "PUT LITTER IN ITS PLACE SYMBOL",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
+          ]
+        },
+        {
+          "codepoint": "U+1F6B0",
+          "char": "🚰",
+          "name": "POTABLE WATER SYMBOL",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
+          ]
+        },
         {
           "codepoint": "U+1F6B9",
           "char": "🚹",
@@ -461,6 +512,46 @@
           "expected_source_colors": [
             "#194fa5",
             "#2262dd"
+          ]
+        },
+        {
+          "codepoint": "U+1F6C2",
+          "char": "🛂",
+          "name": "PASSPORT CONTROL",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
+          ]
+        },
+        {
+          "codepoint": "U+1F6C3",
+          "char": "🛃",
+          "name": "CUSTOMS",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
+          ]
+        },
+        {
+          "codepoint": "U+1F6C4",
+          "char": "🛄",
+          "name": "BAGGAGE CLAIM",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
+          ]
+        },
+        {
+          "codepoint": "U+1F6C5",
+          "char": "🛅",
+          "name": "LEFT LUGGAGE",
+          "expected_source_colors": [
+            "#194fa5",
+            "#2262dd",
+            "#68abe6"
           ]
         }
       ]
@@ -1267,12 +1358,24 @@
     },
     {
       "name": "bw_square_buttons_to_plum_gray",
-      "description": "白黒四角ボタン（🔲・🔳: 明暗コントラスト維持のまま Segoe UI Emoji 紫みトーンへ）",
+      "description": "白黒ボタン（🔘・🔲・🔳: 明暗コントラスト維持のまま Segoe UI Emoji 紫みトーンへ）",
       "mode": "tint",
       "target_hue": 269.5,
       "target_saturation": 0.22,
       "target_value": null,
       "entries": [
+        {
+          "codepoint": "U+1F518",
+          "char": "🔘",
+          "name": "RADIO BUTTON",
+          "expected_source_colors": [
+            "#434c4e",
+            "#868686",
+            "#b1b1b1",
+            "#b2b2b2",
+            "#dedede"
+          ]
+        },
         {
           "codepoint": "U+1F532",
           "char": "🔲",
@@ -1298,6 +1401,909 @@
         }
       ],
       "preserve_white": true
+    },
+    {
+      "name": "black_squares_to_plum_black",
+      "description": "黒系四角図形（▪・◼・◾・⬛: Noto 無彩色黒 -> Segoe UI Emoji 紫み黒）",
+      "mode": "tint",
+      "target_hue": 266.2,
+      "target_saturation": 0.2,
+      "target_value": 0.31,
+      "entries": [
+        {
+          "codepoint": "U+25AA",
+          "char": "▪",
+          "name": "BLACK SMALL SQUARE",
+          "expected_source_colors": [
+            "#424242",
+            "#575757",
+            "#787878"
+          ]
+        },
+        {
+          "codepoint": "U+25FC",
+          "char": "◼",
+          "name": "BLACK MEDIUM SQUARE",
+          "expected_source_colors": [
+            "#424242",
+            "#575757",
+            "#787878"
+          ]
+        },
+        {
+          "codepoint": "U+25FE",
+          "char": "◾",
+          "name": "BLACK MEDIUM SMALL SQUARE",
+          "expected_source_colors": [
+            "#424242",
+            "#575757",
+            "#787878"
+          ]
+        },
+        {
+          "codepoint": "U+2B1B",
+          "char": "⬛",
+          "name": "BLACK LARGE SQUARE",
+          "expected_source_colors": [
+            "#424242",
+            "#575757",
+            "#787878"
+          ]
+        }
+      ],
+      "preserve_white": true
+    },
+    {
+      "name": "red_symbols_to_rose_red",
+      "description": "赤系記号・ボタン・図形（Noto 朱赤 -> Segoe UI Emoji ローズ寄り赤）",
+      "mode": "chromatic",
+      "target_hue": 344.0,
+      "target_saturation": 0.72,
+      "target_value": 0.93,
+      "entries": [
+        {
+          "codepoint": "U+203C",
+          "char": "‼",
+          "name": "DOUBLE EXCLAMATION MARK",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+2049",
+          "char": "⁉",
+          "name": "EXCLAMATION QUESTION MARK",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+2665",
+          "char": "♥",
+          "name": "BLACK HEART SUIT",
+          "expected_source_colors": [
+            "#db0a28",
+            "#ff262e"
+          ]
+        },
+        {
+          "codepoint": "U+2666",
+          "char": "♦",
+          "name": "BLACK DIAMOND SUIT",
+          "expected_source_colors": [
+            "#db0a28",
+            "#ff222d"
+          ]
+        },
+        {
+          "codepoint": "U+26D4",
+          "char": "⛔",
+          "name": "NO ENTRY",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+274C",
+          "char": "❌",
+          "name": "CROSS MARK",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+2753",
+          "char": "❓",
+          "name": "BLACK QUESTION MARK ORNAMENT",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+2757",
+          "char": "❗",
+          "name": "HEAVY EXCLAMATION MARK SYMBOL",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+2763",
+          "char": "❣",
+          "name": "HEAVY HEART EXCLAMATION MARK ORNAMENT",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+2764",
+          "char": "❤",
+          "name": "HEAVY BLACK HEART",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+2B55",
+          "char": "⭕",
+          "name": "HEAVY LARGE CIRCLE",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+3297",
+          "char": "㊗",
+          "name": "CIRCLED IDEOGRAPH CONGRATULATION",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+3299",
+          "char": "㊙",
+          "name": "CIRCLED IDEOGRAPH SECRET",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F170",
+          "char": "🅰",
+          "name": "NEGATIVE SQUARED LATIN CAPITAL LETTER A",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F171",
+          "char": "🅱",
+          "name": "NEGATIVE SQUARED LATIN CAPITAL LETTER B",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F17E",
+          "char": "🅾",
+          "name": "NEGATIVE SQUARED LATIN CAPITAL LETTER O",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F18E",
+          "char": "🆎",
+          "name": "NEGATIVE SQUARED AB",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F191",
+          "char": "🆑",
+          "name": "SQUARED CL",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F198",
+          "char": "🆘",
+          "name": "SQUARED SOS",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F232",
+          "char": "🈲",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-7981",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F234",
+          "char": "🈴",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-5408",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F235",
+          "char": "🈵",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-6E80",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F239",
+          "char": "🈹",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-5272",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F250",
+          "char": "🉐",
+          "name": "CIRCLED IDEOGRAPH ADVANTAGE",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F494",
+          "char": "💔",
+          "name": "BROKEN HEART",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F4A2",
+          "char": "💢",
+          "name": "ANGER SYMBOL",
+          "expected_source_colors": [
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+1F4AF",
+          "char": "💯",
+          "name": "HUNDRED POINTS SYMBOL",
+          "expected_source_colors": [
+            "#f44336"
+          ]
+        },
+        {
+          "codepoint": "U+1F534",
+          "char": "🔴",
+          "name": "LARGE RED CIRCLE",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F53A",
+          "char": "🔺",
+          "name": "UP-POINTING RED TRIANGLE",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F53B",
+          "char": "🔻",
+          "name": "DOWN-POINTING RED TRIANGLE",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        },
+        {
+          "codepoint": "U+1F7E5",
+          "char": "🟥",
+          "name": "LARGE RED SQUARE",
+          "expected_source_colors": [
+            "#cc3333",
+            "#f44336",
+            "#ff8a80"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orange_buttons_to_segoe_orange",
+      "description": "オレンジ系ボタン・明るさ記号（✴・🆚・🈚・🈶・🈷・🈸・🈺・🉑・🔅・🔆: Noto 橙 -> Segoe UI Emoji 橙トーン）",
+      "mode": "chromatic",
+      "target_hue": 24.2,
+      "target_saturation": 0.71,
+      "target_value": 0.99,
+      "entries": [
+        {
+          "codepoint": "U+2734",
+          "char": "✴",
+          "name": "EIGHT POINTED BLACK STAR",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F19A",
+          "char": "🆚",
+          "name": "SQUARED VS",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F21A",
+          "char": "🈚",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-7121",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F236",
+          "char": "🈶",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-6709",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F237",
+          "char": "🈷",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-6708",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F238",
+          "char": "🈸",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-7533",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F23A",
+          "char": "🈺",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-55B6",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F251",
+          "char": "🉑",
+          "name": "CIRCLED IDEOGRAPH ACCEPT",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F505",
+          "char": "🔅",
+          "name": "LOW BRIGHTNESS SYMBOL",
+          "expected_source_colors": [
+            "#f17900",
+            "#ff8c0c",
+            "#ffa624"
+          ]
+        },
+        {
+          "codepoint": "U+1F506",
+          "char": "🔆",
+          "name": "HIGH BRIGHTNESS SYMBOL",
+          "expected_source_colors": [
+            "#f17900",
+            "#ff8c0c",
+            "#ffa624"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "yellow_symbols_to_amber",
+      "description": "黄色系記号・図形（🔱・🚸・🟡・🟨: Noto 鮮黄 -> Segoe UI Emoji アンバー寄り黄）",
+      "mode": "chromatic",
+      "target_hue": 33.0,
+      "target_saturation": 0.65,
+      "target_value": 0.93,
+      "entries": [
+        {
+          "codepoint": "U+1F531",
+          "char": "🔱",
+          "name": "TRIDENT EMBLEM",
+          "expected_source_colors": [
+            "#ea9843",
+            "#ffca28",
+            "#ffecb3"
+          ]
+        },
+        {
+          "codepoint": "U+1F6B8",
+          "char": "🚸",
+          "name": "CHILDREN CROSSING",
+          "expected_source_colors": [
+            "#f2a600",
+            "#ffcc32",
+            "#fff170"
+          ]
+        },
+        {
+          "codepoint": "U+1F7E1",
+          "char": "🟡",
+          "name": "LARGE YELLOW CIRCLE",
+          "expected_source_colors": [
+            "#f2a600",
+            "#ffcc32",
+            "#fff170"
+          ]
+        },
+        {
+          "codepoint": "U+1F7E8",
+          "char": "🟨",
+          "name": "LARGE YELLOW SQUARE",
+          "expected_source_colors": [
+            "#f2a600",
+            "#ffcc32",
+            "#fff170"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orange_shapes_to_vermilion",
+      "description": "オレンジ図形（🔶・🔸・🟠・🟧: Noto 黄寄りオレンジ -> Segoe UI Emoji 朱寄りオレンジ）",
+      "mode": "chromatic",
+      "target_hue": 11.0,
+      "target_saturation": 0.68,
+      "target_value": 0.95,
+      "entries": [
+        {
+          "codepoint": "U+1F536",
+          "char": "🔶",
+          "name": "LARGE ORANGE DIAMOND",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F538",
+          "char": "🔸",
+          "name": "SMALL ORANGE DIAMOND",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F7E0",
+          "char": "🟠",
+          "name": "LARGE ORANGE CIRCLE",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        },
+        {
+          "codepoint": "U+1F7E7",
+          "char": "🟧",
+          "name": "LARGE ORANGE SQUARE",
+          "expected_source_colors": [
+            "#f77e00",
+            "#ff9800",
+            "#ffbd52"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brown_shapes_to_deep_brown",
+      "description": "茶色図形・ハート（🟤・🟫・🤎: Noto 赤茶 -> Segoe UI Emoji 深茶）",
+      "mode": "chromatic",
+      "target_hue": 354.0,
+      "target_saturation": 0.41,
+      "target_value": 0.54,
+      "entries": [
+        {
+          "codepoint": "U+1F7E4",
+          "char": "🟤",
+          "name": "LARGE BROWN CIRCLE",
+          "expected_source_colors": [
+            "#965a45",
+            "#b76d54",
+            "#e09a84"
+          ]
+        },
+        {
+          "codepoint": "U+1F7EB",
+          "char": "🟫",
+          "name": "LARGE BROWN SQUARE",
+          "expected_source_colors": [
+            "#965a45",
+            "#b76d54",
+            "#e09a84"
+          ]
+        },
+        {
+          "codepoint": "U+1F90E",
+          "char": "🤎",
+          "name": "BROWN HEART",
+          "expected_source_colors": [
+            "#965a45",
+            "#b76d54",
+            "#e09a84"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blue_shapes_to_segoe_blue",
+      "description": "青系図形（🔵・🔷・🔹・🟦: Noto 青 -> Segoe UI Emoji 青トーン）",
+      "mode": "chromatic",
+      "target_hue": 215.5,
+      "target_saturation": 0.67,
+      "target_value": 0.85,
+      "entries": [
+        {
+          "codepoint": "U+1F535",
+          "char": "🔵",
+          "name": "LARGE BLUE CIRCLE",
+          "expected_source_colors": [
+            "#0d47a1",
+            "#1976d2"
+          ]
+        },
+        {
+          "codepoint": "U+1F537",
+          "char": "🔷",
+          "name": "LARGE BLUE DIAMOND",
+          "expected_source_colors": [
+            "#1976d2",
+            "#2196f3",
+            "#90caf9"
+          ]
+        },
+        {
+          "codepoint": "U+1F539",
+          "char": "🔹",
+          "name": "SMALL BLUE DIAMOND",
+          "expected_source_colors": [
+            "#1976d2",
+            "#2196f3",
+            "#90caf9"
+          ]
+        },
+        {
+          "codepoint": "U+1F7E6",
+          "char": "🟦",
+          "name": "LARGE BLUE SQUARE",
+          "expected_source_colors": [
+            "#0d47a1",
+            "#1976d2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light_blue_heart_to_segoe_light_blue",
+      "description": "水色ハート（🩵: Noto シアン寄り水色 -> Segoe UI Emoji 水色）",
+      "mode": "chromatic",
+      "target_hue": 203.4,
+      "target_saturation": 0.63,
+      "target_value": 0.9,
+      "entries": [
+        {
+          "codepoint": "U+1FA75",
+          "char": "🩵",
+          "name": "LIGHT BLUE HEART",
+          "expected_source_colors": [
+            "#1eb7e8",
+            "#64d0ff",
+            "#b3e5fc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blue_heart_to_segoe_blue",
+      "description": "青いハート（💙: Noto 濃青 -> Segoe UI Emoji 鮮やか青）",
+      "mode": "chromatic",
+      "target_hue": 220.6,
+      "target_saturation": 0.73,
+      "target_value": 0.95,
+      "entries": [
+        {
+          "codepoint": "U+1F499",
+          "char": "💙",
+          "name": "BLUE HEART",
+          "expected_source_colors": [
+            "#0d47a1",
+            "#1976d2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "purple_symbols_to_segoe_purple",
+      "description": "紫系記号・図形（☦・☪・☮・☯・☸・⚛・✝・✡・🆔・💟・🔯・🕉・🕎・🛐・🟣・🟪・🪯: Noto 赤紫 -> Segoe UI Emoji 青紫）",
+      "mode": "chromatic",
+      "target_hue": 259.5,
+      "target_saturation": 0.55,
+      "target_value": 0.86,
+      "entries": [
+        {
+          "codepoint": "U+2626",
+          "char": "☦",
+          "name": "ORTHODOX CROSS",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+262A",
+          "char": "☪",
+          "name": "STAR AND CRESCENT",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+262E",
+          "char": "☮",
+          "name": "PEACE SYMBOL",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+262F",
+          "char": "☯",
+          "name": "YIN YANG",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+2638",
+          "char": "☸",
+          "name": "WHEEL OF DHARMA",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+269B",
+          "char": "⚛",
+          "name": "ATOM SYMBOL",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+271D",
+          "char": "✝",
+          "name": "LATIN CROSS",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+2721",
+          "char": "✡",
+          "name": "STAR OF DAVID",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+1F194",
+          "char": "🆔",
+          "name": "SQUARED ID",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+1F49F",
+          "char": "💟",
+          "name": "HEART DECORATION",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+1F52F",
+          "char": "🔯",
+          "name": "SIX POINTED STAR WITH MIDDLE DOT",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+1F549",
+          "char": "🕉",
+          "name": "OM SYMBOL",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        },
+        {
+          "codepoint": "U+1F54E",
+          "char": "🕎",
+          "name": "MENORAH WITH NINE BRANCHES",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc",
+            "#b982ca"
+          ]
+        },
+        {
+          "codepoint": "U+1F6D0",
+          "char": "🛐",
+          "name": "PLACE OF WORSHIP",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc",
+            "#b982ca"
+          ]
+        },
+        {
+          "codepoint": "U+1F7E3",
+          "char": "🟣",
+          "name": "LARGE PURPLE CIRCLE",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc",
+            "#ce93d8"
+          ]
+        },
+        {
+          "codepoint": "U+1F7EA",
+          "char": "🟪",
+          "name": "LARGE PURPLE SQUARE",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc",
+            "#ce93d8"
+          ]
+        },
+        {
+          "codepoint": "U+1FAAF",
+          "char": "🪯",
+          "name": "KHANDA",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "purple_heart_to_segoe_purple",
+      "description": "紫のハート（💜: Noto 赤紫 -> Segoe UI Emoji 鮮やか紫）",
+      "mode": "chromatic",
+      "target_hue": 270.6,
+      "target_saturation": 0.74,
+      "target_value": 0.92,
+      "entries": [
+        {
+          "codepoint": "U+1F49C",
+          "char": "💜",
+          "name": "PURPLE HEART",
+          "expected_source_colors": [
+            "#8e24aa",
+            "#ab47bc",
+            "#ce93d8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pink_heart_to_segoe_pink",
+      "description": "ピンクハート（🩷: Noto 淡ピンク -> Segoe UI Emoji 鮮やかピンク）",
+      "mode": "chromatic",
+      "target_hue": 330.1,
+      "target_saturation": 0.66,
+      "target_value": 0.95,
+      "entries": [
+        {
+          "codepoint": "U+1FA77",
+          "char": "🩷",
+          "name": "PINK HEART",
+          "expected_source_colors": [
+            "#f9d2e1",
+            "#ff61a9",
+            "#ff94bd"
+          ]
+        }
+      ]
     }
   ]
 }
