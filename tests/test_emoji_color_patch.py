@@ -56,7 +56,7 @@ class EmojiColorPatchTests(unittest.TestCase):
         stats = patcher.apply_emoji_color_patch(
             patched_font, str(ROOT / patcher.DEFAULT_PATCH_CONFIG_PATH)
         )
-        self.assertEqual(stats["patched_glyphs"], 113)
+        self.assertEqual(stats["patched_glyphs"], 204)
         self.assertGreater(stats["colr_paint_updates"], 0)
         self.assertGreater(stats["svg_docs_updated"], 0)
 
@@ -109,7 +109,7 @@ class EmojiColorPatchTests(unittest.TestCase):
         )
         self.assertEqual(set(male_chrom), male_svg_chrom)
 
-        # 3. 各代表グループ（♈ 紫, ♀ ピンク, 🚺 紫, ♾ 青, ☑ 紫青, ✅ ミントグリーン, ➕ 紫紺, 🔄 水色）の確認
+        # 3. 各代表グループの確認
         for cp, expected_hue in [
             (0x2648, 259.5),
             (0x2640, 322.4),
@@ -119,6 +119,12 @@ class EmojiColorPatchTests(unittest.TestCase):
             (0x2705, 149.0),
             (0x2795, 254.5),
             (0x1F504, 210.4),
+            (0x2764, 344.0),
+            (0x1F7E0, 11.0),
+            (0x1F7E3, 259.5),
+            (0x1F3E7, 210.4),
+            (0x1F19A, 24.2),
+            (0x1F7E1, 33.0),
         ]:
             gname = cmap[cp]
             cols = patcher._collect_colr_v1_glyph_colors(
@@ -149,9 +155,9 @@ class EmojiColorPatchTests(unittest.TestCase):
         bw_non_white = [c for c in bw_cols if not patcher.is_near_white_hex(c)]
         self.assertEqual(len(bw_non_white), 4)
 
-        # 4. 非対象グリフ（共有レイヤー・共有パレットを持つ 📴, 🧡, 🆚, 🔵）が一切変化していないこと
+        # 4. 非対象グリフ（共有レイヤー・共有パレットを持つ 📴, 🧡, 🚫, ⚠）が一切変化していないこと
         before_palette = before_font["CPAL"].palettes[0]
-        for untouched_cp in (0x1F4F4, 0x1F9E1, 0x1F19A, 0x1F535):
+        for untouched_cp in (0x1F4F4, 0x1F9E1, 0x1F6AB, 0x26A0):
             gname = cmap[untouched_cp]
             before = patcher._collect_colr_v1_glyph_colors(
                 before_font["COLR"], before_palette, gname
