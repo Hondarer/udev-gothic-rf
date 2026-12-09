@@ -15,13 +15,13 @@
 | ファイル | 役割 |
 | --- | --- |
 | `emoji_color_patch.py` | 独立したカラーパッチ処理モジュール（単体 CLI としても実行可能） |
-| `doc/emoji-color-patch.json` | 対象コードポイント、目標 HSV、変換元の期待色リストを定義する設定ファイル |
+| `doc/emoji-color-patch.json` | 対象コードポイント、目標 HSV、変換元の期待色リストを定義する設定ファイル（18 ルール・113 文字） |
 | `fonttools_script.py` | `transplant_emoji_color_tables()` 末尾から `apply_emoji_color_patch()` を呼び出すフック |
 | `tests/test_emoji_color_patch.py` | 色変換ロジック、COLR/SVG 両対応、非対象グリフ無影響、元フォント変化検知のユニットテスト |
 
 ---
 
-## 変換対象（17 ルール・80 文字）
+## 変換対象（18 ルール・113 文字）
 
 詳細は [doc/emoji-color-patch.json](emoji-color-patch.json) を参照してください。
 
@@ -33,6 +33,7 @@
 | 性別・案内記号 | `gender_male_to_blue` | `chromatic` | `210.4 / 0.63 / 0.94` | `♂` (1) |
 | 性別・案内記号 | `gender_transgender_and_womens_to_purple` | `chromatic` | `259.5 / 0.55 / 0.86` | `⚧` `🚺` (2) |
 | 案内記号ボタン | `sign_buttons_to_blue` | `chromatic` | `210.4 / 0.63 / 0.94` | `🚹` `🚻` `🚼` `🚾` (4) |
+| ブルーグレー系ボタン記号 | `slate_blue_buttons_to_blue` | `chromatic` | `210.4 / 0.63 / 0.94` | `🔃` `🔄` `↔`〜`⬇`（矢印14種）`ℹ` `🅿` `🆒` `🆓` `🆕` `🆖` `🆗` `🆙` `🈁` `🈂` `🈳` `🔟` `🔠` `🔡` `🔢` `🔣` `🔤` (33) |
 | UI アクセント | `ui_accent_to_blue` | `chromatic` | `216.5 / 0.72 / 0.89` | `♾` `⚕` (2) |
 | UI アクセント | `ui_accent_to_indigo` | `chromatic` | `254.5 / 0.50 / 0.73` | `☑` `✔` `🔙` `🔚` `🔛` `🔜` `🔝` (7) |
 | 緑系記号・図形 | `green_symbols_to_mint` | `chromatic` | `149.0 / 0.50 / 0.81` | `🟢` `❎` `✳` `❇` `🟩` `🈯` `✅` (7) |

@@ -466,6 +466,344 @@
       ]
     },
     {
+      "name": "slate_blue_buttons_to_blue",
+      "description": "ブルーグレー系ボタン記号（🔃・🔄・矢印・ℹ・英数カナ漢字入力ボタン: Noto ブルーグレー -> Segoe UI Emoji 水色/青）",
+      "mode": "chromatic",
+      "target_hue": 210.4,
+      "target_saturation": 0.63,
+      "target_value": 0.94,
+      "entries": [
+        {
+          "codepoint": "U+2139",
+          "char": "ℹ",
+          "name": "INFORMATION SOURCE",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2194",
+          "char": "↔",
+          "name": "LEFT RIGHT ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2195",
+          "char": "↕",
+          "name": "UP DOWN ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2196",
+          "char": "↖",
+          "name": "NORTH WEST ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2197",
+          "char": "↗",
+          "name": "NORTH EAST ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2198",
+          "char": "↘",
+          "name": "SOUTH EAST ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2199",
+          "char": "↙",
+          "name": "SOUTH WEST ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+21A9",
+          "char": "↩",
+          "name": "LEFTWARDS ARROW WITH HOOK",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf"
+          ]
+        },
+        {
+          "codepoint": "U+21AA",
+          "char": "↪",
+          "name": "RIGHTWARDS ARROW WITH HOOK",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+27A1",
+          "char": "➡",
+          "name": "BLACK RIGHTWARDS ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2934",
+          "char": "⤴",
+          "name": "ARROW POINTING RIGHTWARDS THEN CURVING UPWARDS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2935",
+          "char": "⤵",
+          "name": "ARROW POINTING RIGHTWARDS THEN CURVING DOWNWARDS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2B05",
+          "char": "⬅",
+          "name": "LEFTWARDS BLACK ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2B06",
+          "char": "⬆",
+          "name": "UPWARDS BLACK ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+2B07",
+          "char": "⬇",
+          "name": "DOWNWARDS BLACK ARROW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F17F",
+          "char": "🅿",
+          "name": "NEGATIVE SQUARED LATIN CAPITAL LETTER P",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F192",
+          "char": "🆒",
+          "name": "SQUARED COOL",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F193",
+          "char": "🆓",
+          "name": "SQUARED FREE",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf"
+          ]
+        },
+        {
+          "codepoint": "U+1F195",
+          "char": "🆕",
+          "name": "SQUARED NEW",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F196",
+          "char": "🆖",
+          "name": "SQUARED NG",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F197",
+          "char": "🆗",
+          "name": "SQUARED OK",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F199",
+          "char": "🆙",
+          "name": "SQUARED UP WITH EXCLAMATION MARK",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F201",
+          "char": "🈁",
+          "name": "SQUARED KATAKANA KOKO",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F202",
+          "char": "🈂",
+          "name": "SQUARED KATAKANA SA",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F233",
+          "char": "🈳",
+          "name": "SQUARED CJK UNIFIED IDEOGRAPH-7A7A",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F503",
+          "char": "🔃",
+          "name": "CLOCKWISE DOWNWARDS AND UPWARDS OPEN CIRCLE ARROWS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F504",
+          "char": "🔄",
+          "name": "ANTICLOCKWISE DOWNWARDS AND UPWARDS OPEN CIRCLE ARROWS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F51F",
+          "char": "🔟",
+          "name": "KEYCAP TEN",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F520",
+          "char": "🔠",
+          "name": "INPUT SYMBOL FOR LATIN CAPITAL LETTERS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F521",
+          "char": "🔡",
+          "name": "INPUT SYMBOL FOR LATIN SMALL LETTERS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F522",
+          "char": "🔢",
+          "name": "INPUT SYMBOL FOR NUMBERS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F523",
+          "char": "🔣",
+          "name": "INPUT SYMBOL FOR SYMBOLS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        },
+        {
+          "codepoint": "U+1F524",
+          "char": "🔤",
+          "name": "INPUT SYMBOL FOR LATIN LETTERS",
+          "expected_source_colors": [
+            "#427687",
+            "#8cafbf",
+            "#b4e1ed"
+          ]
+        }
+      ]
+    },
+    {
       "name": "ui_accent_to_blue",
       "description": "UIアクセント記号（♾・⚕: Noto 紫 -> Segoe UI Emoji 青）",
       "mode": "chromatic",
