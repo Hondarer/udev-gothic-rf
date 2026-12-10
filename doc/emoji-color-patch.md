@@ -18,6 +18,8 @@
 | `doc/emoji-color-patch.json` | 対象コードポイント、目標 HSV、変換元の期待色リストを定義する設定ファイル（30 ルール・204 文字） |
 | `fonttools_script.py` | `transplant_emoji_color_tables()` 末尾から `apply_emoji_color_patch()` を呼び出すフック |
 | `tests/test_emoji_color_patch.py` | 色変換ロジック、COLR/SVG 両対応、非対象グリフ無影響、元フォント変化検知のユニットテスト |
+| `tools/generate_emoji_color_compare.py` | ブラウザ目視評価用の比較 HTML を再生成する自己完結スクリプト |
+| `doc/emoji-color-compare.html` | 生成済み TTF と Segoe UI Emoji をブラウザで並べて比較・Canvas 色差計測できる評価ツール |
 
 ---
 
@@ -98,4 +100,8 @@
 4. 既存の生成済み TTF に対して単体でパッチ適用を試すこともできます：
    ```powershell
    python emoji_color_patch.py input.ttf output.ttf
+   ```
+5. ブラウザでの目視評価には [doc/emoji-color-compare.html](emoji-color-compare.html) を開いて生成済み `.ttf` を読み込ませます。`doc/emoji-color-patch.json` を変更した場合は以下で比較 HTML を再生成できます：
+   ```powershell
+   python tools/generate_emoji_color_compare.py
    ```
