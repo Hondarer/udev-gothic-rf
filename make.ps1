@@ -1,4 +1,4 @@
-# ini から VERSION を取得
+﻿# ini から VERSION を取得
 $ini = Get-Content .\build.ini
 $version = ($ini | Select-String -Pattern "VERSION").ToString().Split("=")[1].Trim()
 $emoji_str = ($ini | Select-String -Pattern "EMOJI_STR").ToString().Split("=")[1].Trim()
@@ -7,8 +7,9 @@ $emoji_str = ($ini | Select-String -Pattern "EMOJI_STR").ToString().Split("=")[1
 Set-Location -Path $PSScriptRoot
 # 各ファイルを置くフォルダを作成
 New-Item -ItemType Directory -Force -Path ".\release_files\"
-# ビルドフォルダを削除
-Remove-Item -Path .\build -Recurse -Force
+# ビルドフォルダを再作成（並列起動前の競合を防止）
+Remove-Item -Path .\build -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force -Path .\build | Out-Null
 
 # 並列処理内で、処理が重いNerd Fontsのビルドを優先して処理する
 $option_and_output_folder = @(
